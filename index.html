@@ -217,6 +217,43 @@
     .hidden {
       display: none;
     }
+
+    .presets-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .presets-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .presets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .preset-btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -265,6 +302,15 @@
         <input type="checkbox" id="shadow-inset" />
         <span>Inset Shadow</span>
       </label>
+
+      <div class="presets-group">
+        <span class="presets-title">Shadow Presets</span>
+        <div class="presets-list" id="shadow-presets">
+          <button type="button" class="preset-btn" data-preset="soft">Soft Card</button>
+          <button type="button" class="preset-btn" data-preset="elevated">Elevated</button>
+          <button type="button" class="preset-btn" data-preset="inset">Inset Well</button>
+        </div>
+      </div>
     </section>
 
     <!-- Gradient Controls -->
@@ -282,6 +328,15 @@
       <div class="color-row">
         <span style="font-size: 0.875rem; color: var(--muted);">End Color</span>
         <input type="color" id="grad-color2" value="#6366f1" />
+      </div>
+
+      <div class="presets-group">
+        <span class="presets-title">Gradient Presets</span>
+        <div class="presets-list" id="gradient-presets">
+          <button type="button" class="preset-btn" data-preset="sunset">Sunset</button>
+          <button type="button" class="preset-btn" data-preset="ocean">Ocean</button>
+          <button type="button" class="preset-btn" data-preset="aurora">Aurora</button>
+        </div>
       </div>
     </section>
 
@@ -347,6 +402,44 @@
       previewBox.style.background = rule;
       cssOutput.textContent = `background: ${rule};`;
     }
+
+    const shadowPresets = {
+      soft: { x: 0, y: 10, blur: 25, spread: -5, opacity: 0.15, color: "#0f172a", inset: false },
+      elevated: { x: 0, y: 20, blur: 40, spread: -10, opacity: 0.30, color: "#020617", inset: false },
+      inset: { x: 0, y: 4, blur: 12, spread: 0, opacity: 0.25, color: "#0f172a", inset: true }
+    };
+
+    const gradientPresets = {
+      sunset: { angle: 120, c1: "#f97316", c2: "#ec4899" },
+      ocean: { angle: 135, c1: "#06b6d4", c2: "#2563eb" },
+      aurora: { angle: 145, c1: "#10b981", c2: "#6366f1" }
+    };
+
+    document.querySelectorAll("#shadow-presets .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = shadowPresets[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("shadow-x").value = p.x;
+        document.getElementById("shadow-y").value = p.y;
+        document.getElementById("shadow-blur").value = p.blur;
+        document.getElementById("shadow-spread").value = p.spread;
+        document.getElementById("shadow-opacity").value = p.opacity;
+        document.getElementById("shadow-color").value = p.color;
+        document.getElementById("shadow-inset").checked = p.inset;
+        updateShadow();
+      });
+    });
+
+    document.querySelectorAll("#gradient-presets .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = gradientPresets[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("grad-angle").value = p.angle;
+        document.getElementById("grad-color1").value = p.c1;
+        document.getElementById("grad-color2").value = p.c2;
+        updateGradient();
+      });
+    });
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
